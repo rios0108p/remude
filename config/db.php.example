@@ -1,0 +1,22 @@
+<?php
+/**
+ * ARCHIVO DE CONFIGURACIÓN PARA EL SERVIDOR (PRODUCCIÓN)
+ * 
+ * Instrucciones: 
+ * 1. Renombra este archivo a 'db.php' una vez que lo subas al hosting.
+ * 2. Cambia los valores de abajo por los que te proporcione tu proveedor de Hosting/MySQL.
+ */
+
+define('DB_HOST', 'TU_NUEVO_HOST');      // Ej: sql123.infinityfree.com
+define('DB_NAME', 'TU_NUEVA_BASE_DATOS'); // Ej: epiz_12345_nombre_db
+define('DB_USER', 'TU_NUEVO_USUARIO');   // Ej: epiz_12345
+define('DB_PASS', 'TU_NUEVA_CONTRASEÑA'); // La que definiste en el hosting
+
+try {
+    $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4", DB_USER, DB_PASS);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    die("Error de conexión en el servidor: " . $e->getMessage());
+}
+?>
