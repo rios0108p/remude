@@ -12,8 +12,16 @@ if (strpos($host, ':8080') !== false) {
     // Check if the script name implies we are in the subfolder
     if (strpos($_SERVER['SCRIPT_NAME'], '/Sistema_de_registro_de_ entrenadores_municipal') !== false) {
          define('BASE_URL', '/Sistema_de_registro_de_ entrenadores_municipal');
+    } elseif (strpos($_SERVER['SCRIPT_NAME'], '/entrenadores') !== false) {
+         define('BASE_URL', '/entrenadores');
     } else {
-         define('BASE_URL', ''); // Fallback to root if folder name differs
+         $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
+         // Clean folder name from deep paths like /entrenadores/modules/auth
+         if (preg_match('#^(/entrenadores|/Sistema_de_registro_de_ entrenadores_municipal)#i', $_SERVER['SCRIPT_NAME'], $matches)) {
+             define('BASE_URL', $matches[1]);
+         } else {
+             define('BASE_URL', ''); // Fallback 
+         }
     }
 }
 
